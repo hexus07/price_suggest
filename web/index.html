@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Price your item</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro">
+        <h1 id="page-title">Price your item.</h1>
+        <p class="intro-copy">Get a suggested range based on similar marketplace listings</p>
+      </section>
+
+      <section class="form-card" aria-labelledby="page-title">
+        <form id="suggest-form">
+          <label class="field">
+            <span class="field-label">What are you selling?</span>
+            <input id="title" name="title" type="text" maxlength="80"
+                   placeholder="e.g. iPhone 13 128GB unlocked" required>
+          </label>
+
+          <fieldset class="field category-field">
+            <legend class="field-label">Choose a category</legend>
+            <div class="category-selects">
+              <label>
+                <span class="sr-only">Main category</span>
+                <select id="category-level-1" required disabled>
+                  <option value="">Loading categories…</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Subcategory</span>
+                <select id="category-level-2" required disabled>
+                  <option value="">Choose a main category first</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Specific category</span>
+                <select id="category-level-3" required disabled>
+                  <option value="">Choose a subcategory first</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Item condition</span>
+              <select id="condition" name="condition" required>
+                <option value="">Select condition</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Brand <span class="optional">(optional)</span></span>
+              <input id="brand" name="brand" type="text" list="brand-options"
+                     placeholder="Type or choose a brand" autocomplete="off">
+              <datalist id="brand-options"></datalist>
+            </label>
+          </div>
+
+          <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+          <div class="form-buttons">
+            <button id="submit-button" class="primary-button" type="submit" disabled>Suggest a price</button>
+            <button id="example-button" class="example-button" type="button" disabled>Fill example</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-heading" hidden>
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">PREDICTED PRICE</p>
+            <h2 id="results-heading">Suggested range</h2>
+          </div>
+          <div class="category-token">
+            <span id="category-path"></span>
+          </div>
+        </div>
+
+        <div id="price-tiers" class="price-scale" role="group" aria-label="Select a suggested price"></div>
+        <label class="asking-price">
+          <span>Your listing price</span>
+          <span class="asking-price-input">
+            <span aria-hidden="true">$</span>
+            <input id="listing-price" type="number" min="0" step="0.01"
+                   inputmode="decimal" aria-label="Your listing price in US dollars">
+          </span>
+        </label>
+
+        <section class="similar-section" aria-labelledby="similar-heading">
+          <div class="similar-heading">
+            <div>
+              <h2 id="similar-heading">Similar items</h2>
+            </div>
+          </div>
+          <p id="no-similar" class="empty-state" hidden>No similar items found</p>
+          <div id="similar-items" class="similar-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-copy">
+          <p>Data: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">MerRec (Mercari US, 2023), CC BY-NC 4.0</a></p>
+          <p>Prices in USD. Demo project, not affiliated with any marketplace.</p>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/hexus07/price_suggest" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/hexus07/price_suggest/blob/main/README.md" target="_blank" rel="noreferrer">README <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,8 @@
-data/
+/data/
+# only the artifacts the demo needs are committed
 artifacts/*.joblib
+!artifacts/model_c_train+eval.joblib
+!artifacts/suggest_index.joblib
 __pycache__/
 .ipynb_checkpoints/
 env/
