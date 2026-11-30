@@ -62,6 +62,7 @@ function updateSubcategories() {
   const subcategories = Object.keys(categories[category1.value] || {});
   setOptions(category2, subcategories.map((name) => [name, name]), "Choose a subcategory");
   setOptions(category3, [], "Choose a subcategory first");
+  category3.closest("label").hidden = false;
 
   $("#brand-options").replaceChildren(
     ...(brands[category1.value] || []).map((name) => new Option(name, name)),
@@ -71,6 +72,11 @@ function updateSubcategories() {
 function updateLeafCategories() {
   const leaves = categories[category1.value]?.[category2.value] || [];
   setOptions(category3, leaves.map((item) => [item.label, item.value]), "Choose a category");
+
+  // only "General" -> no real choice: select it and hide the third dropdown
+  const onlyGeneral = leaves.length === 1;
+  if (onlyGeneral) category3.value = leaves[0].value;
+  category3.closest("label").hidden = onlyGeneral;
 }
 
 function formatPrice(value) {

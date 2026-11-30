@@ -15,7 +15,7 @@ from src import suggest as s
 app = FastAPI(title="Price suggestion API", version="1.0")
 
 # the landing page lives on another domain (Vercel), so the browser needs CORS
-origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5500,http://localhost:8080").split(",")
+origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5500,http://localhost:5500,http://localhost:8080").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
