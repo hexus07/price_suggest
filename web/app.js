@@ -1,5 +1,6 @@
-// Set window.PRICE_SUGGEST_API_URL before this script when deployed.
-const API_URL = window.PRICE_SUGGEST_API_URL || "http://127.0.0.1:8000";
+const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "http://127.0.0.1:8000"
+  : "https://<назва>.onrender.com";
 const CONDITION_IDS = { New: 1, "Like new": 2, Good: 3, Fair: 4, Poor: 5 };
 const $ = (selector) => document.querySelector(selector);
 
