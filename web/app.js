@@ -16,7 +16,6 @@ const exampleButton = $("#example-button");
 const status = $("#status");
 const results = $("#results");
 const priceTiers = $("#price-tiers");
-const listingPrice = $("#listing-price");
 const similarItems = $("#similar-items");
 const noSimilar = $("#no-similar");
 const categoryPath = $("#category-path");
@@ -114,7 +113,6 @@ function renderPrices(prices) {
     );
     button.firstChild.setAttribute("aria-hidden", "true");
     button.addEventListener("click", () => {
-      listingPrice.value = Number(prices[key]).toFixed(2);
       for (const point of priceTiers.querySelectorAll(".tier-point")) {
         point.setAttribute("aria-pressed", String(point === button));
       }
@@ -150,7 +148,6 @@ function renderSimilar(items) {
 function renderResults(data) {
   renderPrices(data.prices);
   renderSimilar(data.similar || []);
-  listingPrice.value = Number(data.prices.optimal).toFixed(2);
   categoryPath.textContent = category3.value;
   results.hidden = false;
   results.scrollIntoView({ behavior: "smooth", block: "start" });
